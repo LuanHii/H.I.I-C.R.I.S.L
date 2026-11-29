@@ -1,5 +1,6 @@
 'use client';
 
+import { ResumoCriacao } from './ResumoCriacao';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Dices } from 'lucide-react';
@@ -313,6 +314,7 @@ export const FichaOp2Publica: React.FC<FichaOp2PublicaProps> = ({
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <Fita variante="perfil">{tema.rotulo}</Fita>
                   <Fita>{ficha.ocupacao}</Fita>
+                  {ficha.criacao && <Fita>NEX {ficha.criacao.nex}%</Fita>}
                   <span
                     className={cn(
                       'op2-chanfro inline-flex items-center gap-1.5 border px-2.5 py-1 font-dados text-[11px] uppercase tracking-[0.12em]',
@@ -381,7 +383,7 @@ export const FichaOp2Publica: React.FC<FichaOp2PublicaProps> = ({
                 {onAlterarPd ? <Ajustador rotulo="Determinação" onAlterar={onAlterarPd} /> : null}
               </div>
 
-              {ficha.perfil.tipo === 'EXECUTOR' ? (
+              {!ficha.criacao && ficha.perfil.tipo === 'EXECUTOR' ? (
                 <EspacosDePerfil
                   rotulo="Ímpeto"
                   preenchidos={impetoDe(ficha)}
@@ -393,7 +395,7 @@ export const FichaOp2Publica: React.FC<FichaOp2PublicaProps> = ({
                 />
               ) : null}
 
-              {ficha.perfil.tipo === 'ANALISTA' ? (
+              {!ficha.criacao && ficha.perfil.tipo === 'ANALISTA' ? (
                 <EspacosDePerfil
                   rotulo="Avaliação"
                   preenchidos={avaliacaoDe(ficha)}
@@ -514,6 +516,7 @@ export const FichaOp2Publica: React.FC<FichaOp2PublicaProps> = ({
           >
             {aba === 'acoes' ? (
               <>
+                {ficha.criacao && <Painel className="p-5"><ResumoCriacao p={ficha.criacao} /></Painel>}
                 {habilidades.map((habilidade) => (
                   <Painel key={habilidade.id} cantos={false}>
                     <div
@@ -537,7 +540,7 @@ export const FichaOp2Publica: React.FC<FichaOp2PublicaProps> = ({
                   </Painel>
                 ))}
 
-                <ReferenciaDeRegras tema={tema} />
+                {!ficha.criacao && <ReferenciaDeRegras tema={tema} />}
               </>
             ) : (
               <>

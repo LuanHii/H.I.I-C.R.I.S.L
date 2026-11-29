@@ -49,12 +49,7 @@ export type RefPericia =
 
 export type Perfil = 'EXECUTOR' | 'ANALISTA' | 'VIGILANTE';
 
-export type Ocupacao =
-  | 'Cientista'
-  | 'Professor'
-  | 'Artista'
-  | 'Operário'
-  | 'Profissional de Escritório';
+export type Ocupacao = string;
 
 export const MAXIMO_IMPETO = 3;
 export const MAXIMO_AVALIACAO = 2;
@@ -79,7 +74,7 @@ export interface EstadoSessaoOp2 {
   condicoes: string[];
 }
 
-export type RevisaoRegrasOp2 = 'playtest-alpha';
+export type RevisaoRegrasOp2 = 'playtest-alpha' | 'vigilia-1';
 
 export interface FichaOp2 {
   versaoDocumento: 1;
@@ -102,6 +97,7 @@ export interface FichaOp2 {
   habilidades: string[];
 
   sessao: EstadoSessaoOp2;
+  criacao?: import('./criacao').Projeto;
   anotacoes?: string;
 }
 

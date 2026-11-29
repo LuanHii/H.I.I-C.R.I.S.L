@@ -1,0 +1,669 @@
+{
+  "vocacoes": [
+    {
+      "nome": "Operário",
+      "texto": "Você possui uma perícia física aumentada para d6.",
+      "habilidade": "Esforço e Suor",
+      "fonte": "Ato I"
+    },
+    {
+      "nome": "Profissional de Escritório",
+      "texto": "Você possui uma perícia mental aumentada para d6.",
+      "habilidade": "Conhecimento Técnico",
+      "fonte": "Ato I"
+    },
+    {
+      "nome": "Cientista",
+      "texto": "Teste de mente: gasta 2 PD para somar +1d4. Aprimorado: 4 PD para +1d8.",
+      "habilidade": "Foco Mental",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Professor",
+      "texto": "Ao ajudar, testa a perícia contra DT 7; se passar, o aliado substitui um dos dados pela sua RA. Aprimorado: Não precisa passar na DT para o aliado substituir o dado.",
+      "habilidade": "Mentoria",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Médico",
+      "texto": "Sempre que usa um efeito de cura, cura +3 PV. Aprimorado: +5 PV de cura.",
+      "habilidade": "Técnica Medicinal",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Artista",
+      "texto": "Teste de emoção: gasta 2 PD para somar +1d4. Aprimorado: 4 PD para +1d8.",
+      "habilidade": "Foco Emocional",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Militar",
+      "texto": "Recebe proficiência e +2 em dano com armas de fogo. Aprimorado: +4 de dano com armas de fogo.",
+      "habilidade": "Para Bellum",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Policial",
+      "texto": "Recebe proficiência com armas de fogo e pode gastar 2 PD para receber +1d6 no teste. Aprimorado: 4 PD para +1d10.",
+      "habilidade": "Linha de Tiro",
+      "fonte": "IDP"
+    },
+    {
+      "nome": "Adestrador",
+      "texto": "Possui um parceiro animal que fornece +1d6 em testes de uma perícia à sua escolha. Se o dado do parceiro rolar 1, ele se machuca e não ajuda mais pelo resto da cena. Aprimorado: Dado do parceiro vira d8.",
+      "habilidade": "Parceiro Animal",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Magnata",
+      "texto": "Categoria de riqueza aumenta em +1. Aprimorado: Aumenta em +2.",
+      "habilidade": "Herança",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Estrategista",
+      "texto": "Gasta 1 ação e 3 PD para elaborar um plano; faz teste de Aptidão (Guerra) contra DT 7. Se passar, você e aliados recebem 1d6, +1d6 para cada 3 pontos que o resultado exceder a DT, que podem gastar em quaisquer testes até o fim da cena. Aprimorado: Dados viram d8.",
+      "habilidade": "Plano Estratégico",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Talentoso",
+      "texto": "Em vez de habilidade de vocação, começa com uma habilidade de perfil. Aprimorado: Recebe uma habilidade de um perfil que não é o seu.",
+      "habilidade": "Talento",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Inquebrável",
+      "texto": "Recebe +1d8 em testes de lesão e trauma. Aprimorado: Bônus vira +1d12.",
+      "habilidade": "Inquebrável",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Dedicado",
+      "texto": "Escolha uma perícia; ela começa em 1d10. Aprimorado: Torna-se 1d12.",
+      "habilidade": "Dedicado",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Herborista",
+      "texto": "Pequena bolsa com 3 preparados (uso único cada, gasta 1 ação para usar em um alvo): Tônico de Urtiga-Feroz: Aumenta o atributo Físico do alvo em 1 passo por uma cena. Bálsamo de Confrei: Recupera 2d4 PV (se em outro ser, ele precisa ficar parado nesta rodada). Pote de Vespa: Teste de Sobrevivência para ataque à distância com dano RA + 1. Se sobreviver, o alvo perde sua próxima ação espantando as vespas. Aprimorado: Aumenta em 1 passo o bônus do tônico e os dados de cura do bálsamo; dano do pote de vespas vira RA + 3.",
+      "habilidade": "Arsenal de Herborista",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Ferreiro",
+      "texto": "Sabe usar equipamentos marciais e armaduras equipadas fornecem +1 Ponto de Armadura (PA) adicional. Aprimorado: Bônus de PA vira +2.",
+      "habilidade": "O Segredo do Aço",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Resoluto",
+      "texto": "Recebe +6 PD máximos adicionais. Aprimorado: Bônus vira +12 PD.",
+      "habilidade": "Resoluto",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Curandeiro",
+      "texto": "Gasta 1 ação e 2 PD para curar um aliado; testa Medicina (DT 7). Se passar, cura PV iguais à RA do teste (máx. 1 vez por cena no mesmo alvo).",
+      "habilidade": "Curandeiro",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Explorador",
+      "texto": "Recebe +1 aumento de passo em todos os testes se estiver com menos da metade dos PV. Aprimorado: +2 aumentos de passo nessas condições.",
+      "habilidade": "Instinto de Sobrevivência",
+      "fonte": "Vigília"
+    },
+    {
+      "nome": "Atleta",
+      "texto": "Teste de físico: gasta 2 PD para somar +1d4. Aprimorado: 4 PD para +1d8.",
+      "habilidade": "Foco Físico",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Criminoso",
+      "texto": "Em desafios de acesso para destrancar trancas, sabe imediatamente o valor de 1 dos dados. Aprimorado: Sabe 2 dados.",
+      "habilidade": "Mestre em Invasões",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Infiltrador",
+      "texto": "Em testes de Crime ou Furtividade, pode gastar 3 PD para receber +1d8. Aprimorado: Dado bônus vira 1d12.",
+      "habilidade": "Sorrateiro",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Magnata (Patrocinador)",
+      "texto": "Recebe +2 espaços de compra. Aprimorado: Bônus vira +5.",
+      "habilidade": "Patrocinador da Ordem",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Engenheiro",
+      "texto": "Recebe um item especial de custo até 3 sem gastar espaços de compra. Aprimorado: Sem limite de custo.",
+      "habilidade": "Magnum Opus",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Diplomata",
+      "texto": "Uma perícia emocional sobe para d6. Aprimorado: Torna-se d8.",
+      "habilidade": "Fala Mansa",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Estudante",
+      "texto": "Gasta 2 PD para aumentar um atributo em 1 passo para um único teste. Aprimorado: Gasta 4 PD para aumentar tanto atributo quanto perícia em 1 passo para um único teste.",
+      "habilidade": "Empenho",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Desgarrado",
+      "texto": "Recebe +6 PV máximos adicionais. Aprimorado: Bônus vira +12 PV.",
+      "habilidade": "Calejado",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Lutador",
+      "texto": "Ataques desarmados causam RA + 1 de dano. Aprimorado: Causam RA + 3 de dano.",
+      "habilidade": "Mão Pesada",
+      "fonte": "Homebrew"
+    }
+  ],
+  "treinos": [
+    {
+      "nome": "Estóico",
+      "texto": "Recebe +1d4 em testes de trauma e, na primeira vez em cada cena que fizer um teste de trauma, recupera 6 PD. Aprimorado: +1d6 em testes de trauma e recupera 9 PD ao fazer um teste de trauma.",
+      "perfil": "Executor",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Incansável",
+      "texto": "Uma vez por cena de conflito, pode gastar 5 PV para receber uma ação extra. Aprimorado: Sem limite por cena.",
+      "perfil": "Executor",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Ímpeto Fervilhante",
+      "texto": "No início de cada cena, preenche 1 espaço da barra de ímpeto. Aprimorado: Preenche 2 espaços no início da cena.",
+      "perfil": "Executor",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Carregar Ímpeto",
+      "texto": "Uma vez por rodada, pode gastar 2 PD para preencher 1 espaço de ímpeto. Aprimorado: Quantas vezes quiser por rodada.",
+      "perfil": "Executor",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Tenacidade",
+      "texto": "Recebe +1d4 em testes de lesão e não fica inconsciente enquanto estiver morrendo. Aprimorado: Recebe +1d6 em testes de morte.",
+      "perfil": "Executor",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Amor pela Descoberta",
+      "texto": "Quando examina um ponto de interesse e recebe uma nova informação, recupera 1 PD. Aprimorado: Recupera 2 PD.",
+      "perfil": "Analista",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Olhar Infalível",
+      "texto": "Quando faz um teste para examinar, pode gastar 2 PD para rolar novamente um dos dados do teste. Aprimorado: Rola novamente um dado sem custo, mas apenas uma vez por teste.",
+      "perfil": "Analista",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Leitura de Combate",
+      "texto": "Em combate, sempre que gastar uma ação para se defender, recebe 1 marcador de análise.",
+      "perfil": "Analista",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Racionalidade Inflexível",
+      "texto": "Pode gastar 2 PD para substituir o atributo de qualquer teste por Mente. Aprimorado: Custo reduz para 1 PD.",
+      "perfil": "Analista",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Ponto Fraco",
+      "texto": "Quando faz um ataque, recebe 1 marcador de análise. Aprimorado: Recebe 2 marcadores de análise.",
+      "perfil": "Analista",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Varredura Ampla",
+      "texto": "Quando investiga um ponto de interesse, escolhe 2 perícias e recebe as informações de ambas. Aprimorado: Escolhe 3 perícias e recebe as informações das 3.",
+      "perfil": "Vigilante",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Esquiva",
+      "texto": "Uma vez por rodada, quando sofre um ataque, pode fazer um teste de Acrobacia oposto ao teste de ataque como ação livre; se vencer, evita o ataque. Aprimorado: Recebe +1d6 nesse teste, como se tivesse usado uma ação para se defender.",
+      "perfil": "Vigilante",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Antecipação Tática",
+      "texto": "No início de qualquer combate, pode gastar 2 PD para ganhar uma rodada na qual age antes dos demais personagens e NPCs. Aprimorado: Não custa mais PD.",
+      "perfil": "Vigilante",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Guardião",
+      "texto": "Recebe +1 PV por patamar e, uma vez por rodada, quando um aliado em alcance curto sofre um ataque, pode gastar 2 PD para se tornar o alvo deste ataque. Aprimorado: Bônus de PV aumenta para +2 por patamar.",
+      "perfil": "Vigilante",
+      "fonte": "Reconstrução"
+    },
+    {
+      "nome": "Paranoia Defensiva",
+      "texto": "Durante a primeira rodada de combate, escolhe entre transformar o dado bônus de esquiva em d10 ou receber +1d8 no primeiro teste de ataque da cena. Aprimorado: Todos os aliados também recebem esses benefícios, cada um escolhendo o seu.",
+      "perfil": "Vigilante",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Eclético",
+      "texto": "Quando faz um teste de uma perícia, pode gastar 1 PD para aumentar um passo do dado, contanto que não supere o limite do patamar. Aprimorado: Pode aprimorar uma perícia múltiplas vezes de uma vez só.",
+      "perfil": "Vigilante",
+      "fonte": "Homebrew"
+    },
+    {
+      "nome": "Aproveitar Brecha",
+      "texto": "Quando um inimigo errar um ataque em você, recebe +1d6 no próximo teste que fizer contra esse inimigo. Aprimorado: Dado bônus vira d10.",
+      "perfil": "Vigilante",
+      "fonte": "Homebrew"
+    }
+  ],
+  "poderes": [
+    {
+      "nome": "Sangue de Ferro",
+      "texto": "Adiciona seu valor de Físico aos seus PV duas vezes em vez de uma. Afinidade: Recebe +1d6 em testes de Vigor.",
+      "elemento": "Sangue",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Arma de Sangue",
+      "texto": "Gasta 2 PV para manifestar uma arma de sangue no braço, causando RA + 2 de dano de Sangue. Afinidade: Sem custo e dano aumenta para RA + 4.",
+      "elemento": "Sangue",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Sangue Fervente",
+      "texto": "Se estiver com menos da metade dos PV, Físico aumenta em +1 passo. Afinidade: Aumenta em +2 passos.",
+      "elemento": "Sangue",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Escapar da Morte",
+      "texto": "Quando zerar PV pela primeira vez em uma cena de conflito, fica com 1 PV. Afinidade: Ignora completamente o dano que iria zerar seus PV.",
+      "elemento": "Morte",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Surto Temporal",
+      "texto": "1x por cena, gasta 5 PD para receber uma ação adicional no turno. Afinidade: Sem limite por cena.",
+      "elemento": "Morte",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Golpe Entrópico",
+      "texto": "1x por rodada, adiciona +1d8 ao dano de um ataque, perdendo PV iguais ao dano extra causado. Afinidade: Dano extra vira 1d12.",
+      "elemento": "Morte",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Precognição",
+      "texto": "Em combate, pode lutar ou se esquivar 2 vezes em vez de 1. Afinidade: Sem limite de vezes que pode lutar ou se esquivar.",
+      "elemento": "Conhecimento",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Visão do Oculto",
+      "texto": "Recebe +1d6 em Percepção e enxerga no escuro. Afinidade: +1d10 em Percepção e sente pessoas através de paredes.",
+      "elemento": "Conhecimento",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Sensitivo",
+      "texto": "Recebe +1d4 em Intimidar, Enganação e Persuasão. Afinidade: Qualquer ser que tente usar essas perícias contra você tem sua perícia reduzida em 1 passo.",
+      "elemento": "Conhecimento",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Afortunado",
+      "texto": "1x por rodada, paga 2 PD para rolar novamente um resultado 1 em um dado. Afinidade: Quantas vezes quiser na rodada.",
+      "elemento": "Energia",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Golpe de Sorte",
+      "texto": "Se dois dados rolarem o valor máximo em um teste, é sucesso crítico mesmo que os valores sejam diferentes (ex.: 6 no d6 e 8 no d8). Afinidade: Crítico em qualquer teste com dados iguais (mesmo < 6), exceto falhas críticas.",
+      "elemento": "Energia",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Número da Sorte",
+      "texto": "Começa toda sessão com o número 7. Pode trocar o valor de um dos dados de um teste pelo seu número da sorte; o número trocado vira seu novo número da sorte. Afinidade: Pode trocar por valores rolados por qualquer ser na mesma cena.",
+      "elemento": "Energia",
+      "tipo": "Poder"
+    },
+    {
+      "nome": "Amaldiçoar Arma",
+      "texto": "PA 10 · Toca uma arma, encantando-a por 1 dia. Muda o dano para o elemento do ritual, aumenta dano em +2 e permite atacar com ela usando Ocultismo. Discente (+5 PA): Dano extra +4. Verdadeiro (+10 PA): Dano extra +6.",
+      "elemento": "Qualquer Elemento",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Ódio Incontrolável",
+      "texto": "PA 15 · Alvo recebe +1d8 em testes para atacar outro ser, mas não pode fazer ações que exijam calma/concentração até o fim da cena. Discente (+5 PA): +1d12. Verdadeiro (+10 PA): +1d12 e +1 ação adicional por turno (apenas para atacar).",
+      "elemento": "Sangue",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Armadura de Sangue",
+      "texto": "PA 15 · Por 24h, fornece benefícios de armadura leve. Discente (+5 PA): Armadura pesada. Verdadeiro (+10 PA): Armadura pesada que reflete o dano anulado de volta ao atacante.",
+      "elemento": "Sangue",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Descarnar",
+      "texto": "PA 20 · Alvo sofre 30 de dano. Discente (+5 PA): 40 de dano. Verdadeiro (+10 PA): Adiciona +20 de dano em todos os ataques desarmados.",
+      "elemento": "Sangue",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Aprimorar Físico",
+      "texto": "PA 20 · Alvo recebe +1 passo em Físico por 1 dia. Discente (+5 PA): +2 passos. Verdadeiro (+10 PA, Afinidade): +3 passos.",
+      "elemento": "Sangue",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Cicatrização",
+      "texto": "PA 20 · Alvo recupera 15 PV, mas sofre -1 passo em uma perícia física até o fim da missão. Discente (+10 PA): Cura 30 PV. Verdadeiro (+10 PA): Afeta todos os aliados em alcance curto.",
+      "elemento": "Morte",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Decadência",
+      "texto": "PA 20 · Toque causa 20 de dano e reduz Físico do alvo em -1 passo até o fim da cena. Discente (+5 PA): 30 de dano. Verdadeiro (+10 PA): Nuvem de fumaça afeta todos os alvos em alcance curto.",
+      "elemento": "Morte",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Eco Espiral",
+      "texto": "PA 20 · Define um alvo ao iniciar a conjuração e anota todo dano que ele sofrer até o fim da conjuração; ao completar, causa dano de Morte igual ao total anotado. Discente (+5 PA): Estende a conjuração por +1 rodada. Verdadeiro (+10 PA): Afeta quantas criaturas quiser (todas sofrem o dano coletivo).",
+      "elemento": "Morte",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Aprimorar Emoção",
+      "texto": "PA 20 · Alvo recebe +1 passo em Emoção por 1 dia. Discente (+5 PA): +2 passos. Verdadeiro (+10 PA, Afinidade): +3 passos.",
+      "elemento": "Morte",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Perturbação",
+      "texto": "PA 20 · Alvo faz teste oposto contra seu Ocultismo; se você vencer, obedece a uma ordem de 1 palavra (Pare = perde a ação; Solte = larga tudo; Fuja/Venha = usa a ação inteira correndo). Discente (+5 PA): Também sofre 5 de dano. Verdadeiro (+10 PA): Afeta quantas pessoas quiser em alcance curto.",
+      "elemento": "Conhecimento",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Terceiro Olho",
+      "texto": "PA 10 · Enxerga auras paranormais por 1 hora (Conhecimento = amarelo, Sangue = vermelho, Morte = preto, Energia = roxo; intensidade fraca/moderada/forte). Discente (+5 PA): Dura 1 dia. Verdadeiro (+10 PA): Dura 1 dia e enxerga criaturas invisíveis.",
+      "elemento": "Conhecimento",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Tecer Ilusão",
+      "texto": "PA 20 · Cria ilusão visual em espaço de 1,5m. Discente (+5 PA): Ilusão sonora e área 3m. Verdadeiro (+10 PA): Ilusão pode causar dano igual à RA do seu Ocultismo.",
+      "elemento": "Conhecimento",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Aprimorar Mente",
+      "texto": "PA 20 · Alvo recebe +1 passo em Mente por 1 dia. Discente (+5 PA): +2 passos. Verdadeiro (+10 PA, Afinidade): +3 passos.",
+      "elemento": "Conhecimento",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Coincidência Forçada",
+      "texto": "PA 15 · Alvo pode substituir um dado em teste de reação (esquiva ou contra-ataque) por 1d12 até o fim da cena. Discente (+5 PA): Dura 1 dia. Verdadeiro (+10 PA): Dado vira 1d20.",
+      "elemento": "Energia",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Bênção Maldita",
+      "texto": "PA 20 · Ao conjurar, role 5d20 e anote em ordem; serão os resultados dos seus próximos 5 testes. Discente (+5 PA): Escolhe a ordem dos d20s. Verdadeiro (+10 PA): Pode descartar quantos dados quiser.",
+      "elemento": "Energia",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Eletrocussão",
+      "texto": "PA 20 · Causa 20 de dano de Energia e paralisa o alvo (perde próxima ação). Discente (+5 PA): 30 de dano. Verdadeiro (+10 PA): Afeta quantos alvos quiser em alcance curto.",
+      "elemento": "Energia",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Polarização Caótica",
+      "texto": "PA 10 · Até o fim da cena, repele ou atrai qualquer objeto metálico usando sua ação. Discente (+5 PA): Levita até 9m por ação. Verdadeiro (+10 PA): Objetos não precisam ser metálicos.",
+      "elemento": "Energia",
+      "tipo": "Ritual"
+    },
+    {
+      "nome": "Cinerária",
+      "texto": "PA 30 · Cria névoa de Medo em alcance curto; rituais conjurados na área podem usar versões Discentes sem custo adicional. Discente (+5 PD [sic: PA?]): Permite versões Verdadeiras sem custo. Verdadeiro (+10 PD [sic: PA?]): Também considera a RA como sendo o maior valor possível de um dos dados.",
+      "elemento": "Medo",
+      "tipo": "Ritual"
+    }
+  ],
+  "itens": [
+    {
+      "nome": "Faca",
+      "custo": 0,
+      "peso": 1,
+      "texto": "0 · Discreta (Obs.: no Ato I, Faca de Churrasco causa RA + 2)",
+      "classe": "arma"
+    },
+    {
+      "nome": "Porrete",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · —",
+      "classe": "arma"
+    },
+    {
+      "nome": "Machadinha",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Arremessável",
+      "classe": "arma"
+    },
+    {
+      "nome": "Lança",
+      "custo": 2,
+      "peso": 2,
+      "texto": "+2 · Carregada, Grande",
+      "classe": "arma"
+    },
+    {
+      "nome": "Pé de cabra",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Arrombador",
+      "classe": "arma"
+    },
+    {
+      "nome": "Martelo",
+      "custo": 2,
+      "peso": 2,
+      "texto": "+3 · Grande",
+      "classe": "arma"
+    },
+    {
+      "nome": "Montante",
+      "custo": 2,
+      "peso": 2,
+      "texto": "+3 · Grande",
+      "classe": "arma"
+    },
+    {
+      "nome": "Machado de guerra",
+      "custo": 3,
+      "peso": 2,
+      "texto": "+3 · Grande, Trespassante",
+      "classe": "arma"
+    },
+    {
+      "nome": "Espada longa",
+      "custo": 2,
+      "peso": 1,
+      "texto": "+2 · —",
+      "classe": "arma"
+    },
+    {
+      "nome": "Besta",
+      "custo": 0,
+      "peso": 1,
+      "texto": "0 · Alcance curto, Discreta, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Funda",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Alcance curto, Discreta, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Arco curto",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Alcance curto, Discreto, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Pistola",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+2 · Alcance curto, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Rifle de caça",
+      "custo": 2,
+      "peso": 2,
+      "texto": "+3 · Alcance médio, Grande, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Arco longo",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Alcance curto, Discreto, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Espingarda",
+      "custo": 2,
+      "peso": 1,
+      "texto": "+2 · Alcance curto, Explosiva, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Metralhadora",
+      "custo": 3,
+      "peso": 1,
+      "texto": "+3 · Alcance médio, Automática, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Sniper",
+      "custo": 3,
+      "peso": 1,
+      "texto": "+3 · Alcance longo, Mira fatal, Requer munição",
+      "classe": "arma"
+    },
+    {
+      "nome": "Armadura de couro batido",
+      "custo": 1,
+      "peso": 1,
+      "texto": "1 · —",
+      "classe": "armadura"
+    },
+    {
+      "nome": "Cota de malha",
+      "custo": 2,
+      "peso": 1,
+      "texto": "2 · Barulhenta",
+      "classe": "armadura"
+    },
+    {
+      "nome": "Armadura de placas",
+      "custo": 3,
+      "peso": 1,
+      "texto": "3 · Barulhenta, Pesada",
+      "classe": "armadura"
+    },
+    {
+      "nome": "Capacete",
+      "custo": 1,
+      "peso": 1,
+      "texto": "+1 · Bloqueia visão",
+      "classe": "armadura"
+    },
+    {
+      "nome": "Escudo",
+      "custo": 1,
+      "peso": 1,
+      "texto": "0 · Seguro",
+      "classe": "armadura"
+    },
+    {
+      "nome": "Utensílio / Vestimenta",
+      "custo": 1,
+      "peso": 1,
+      "texto": "Escolha uma perícia na compra. Empunhado (utensílio) ou vestido (vestimenta), concede +1 aumento de passo nessa perícia (máx. d12).",
+      "classe": "geral"
+    },
+    {
+      "nome": "Kit Médico",
+      "custo": 1,
+      "peso": 1,
+      "texto": "Usos dependem da Medicina de quem comprou (d4 = 1, d6 = 2, d8 = 3...). Gasta 1 ação para curar 2d4 PV de um aliado.",
+      "classe": "geral"
+    },
+    {
+      "nome": "Granada de Fumaça",
+      "custo": 1,
+      "peso": 1,
+      "texto": "Representa 3 granadas. Ocultação total em área de raio 6m (alcance curto) por 1d4 rodadas.",
+      "classe": "geral"
+    },
+    {
+      "nome": "Granada de Fragmentação",
+      "custo": 1,
+      "peso": 1,
+      "texto": "Representa 3 granadas. Teste de Pontaria; causa RA + 5 de dano em área de raio 6m (alcance curto).",
+      "classe": "geral"
+    },
+    {
+      "nome": "Pacote de Munição",
+      "custo": 1,
+      "peso": 1,
+      "texto": "Abastece uma arma específica. A cada disparo, rola-se o Dado de Munição (começa em d8). Se rolar 1, o dado cai 1 passo (d8 → d6 → d4). Se cair abaixo de d4, a munição acaba.",
+      "classe": "geral"
+    },
+    {
+      "nome": "Item cotidiano",
+      "custo": 0,
+      "peso": 1,
+      "texto": "Objeto comum do dia a dia.",
+      "classe": "geral"
+    }
+  ],
+  "afinidades": {
+    "Sangue": "Colérico · Sempre que sofrer uma condição mental que altere seu estado emocional, pode aumentar temporariamente em 1 passo uma perícia ou atributo.",
+    "Morte": "Entrópico · 1x por cena, gasta uma ação para contemplar a espiral; até o fim da cena, pode realizar uma ação extra.",
+    "Conhecimento": "Pragmático · Recebe automaticamente todas as informações em pontos de interesse de perícias baseadas em Mente.",
+    "Energia": "Caótico · Sempre que tiver um sucesso crítico ou falha crítica, recupera 3 PD."
+  }
+}

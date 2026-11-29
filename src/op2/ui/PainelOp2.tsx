@@ -12,6 +12,7 @@ import { useOp2FichasStore } from '../estado/useOp2FichasStore';
 import { pdAtual, pvAtual } from '../regras/ficha';
 import type { FichaOp2 } from '../regras/tipos';
 import { temaDe } from './tema';
+import { CriadorOp2 } from './CriadorOp2';
 import { CompartilharFicha } from './CompartilharFicha';
 import { FichaOp2View } from './FichaOp2View';
 import { PainelInvestigacao } from './PainelInvestigacao';
@@ -62,6 +63,7 @@ const PainelFichas: React.FC = () => {
   const biblioteca = useBibliotecaOp2();
   const [mostrandoPresets, setMostrandoPresets] = useState(false);
 
+  const [criando, abrirCriador] = useState<'nova' | FichaOp2 | null>(null);
   const selecionada = fichas.find((ficha) => ficha.id === fichaAtiva);
 
   const importar = (novas: FichaOp2[]) => {
@@ -70,20 +72,30 @@ const PainelFichas: React.FC = () => {
     setMostrandoPresets(false);
   };
 
+  if (criando) return <CriadorOp2 inicial={criando === 'nova' ? undefined : criando}
+    cancelar={() => abrirCriador(null)} salvar={ficha => {
+      const anterior = fichas.find(f => f.id === ficha.id);
+      adicionarFicha(anterior ? { ...ficha, sessao: anterior.sessao, perfil: anterior.perfil.tipo === ficha.perfil.tipo ? anterior.perfil : ficha.perfil } : ficha);
+      setFichaAtiva(ficha.id);
+      abrirCriador(null);
+    }}/>;
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <EstadoDaBiblioteca {...biblioteca} />
-        <Button onClick={() => setMostrandoPresets((atual) => !atual)}>
+        <div className="flex flex-wrap gap-2"><Button onClick={() => abrirCriador('nova')}>Criar ficha</Button>
+        <Button variant="secondary" onClick={() => setMostrandoPresets((atual) => !atual)}>
           {mostrandoPresets ? 'Fechar' : 'Importar sobreviventes'}
         </Button>
+        </div>
       </div>
 
       {mostrandoPresets ? <SeletorDePresets onImportar={importar} /> : null}
 
       {fichas.length === 0 && !mostrandoPresets ? (
         <p className="rounded-lg border border-dashed border-ordem-border bg-ordem-black p-8 text-center text-sm text-ordem-text-muted">
-          Nenhuma ficha de Ordem 2 ainda. Importe os sobreviventes da missão para começar.
+          Nenhuma ficha de Ordem 2 ainda. Crie seu personagem ou importe um sobrevivente da missão.
         </p>
       ) : null}
 
@@ -121,6 +133,7 @@ const PainelFichas: React.FC = () => {
 
       {selecionada ? (
         <>
+          {selecionada.criacao && <Button variant="secondary" onClick={() => abrirCriador(selecionada)}>Editar ficha</Button>}
           <FichaOp2View
             ficha={selecionada}
             onAlterarPv={(delta) =>
@@ -143,7 +156,7 @@ const PainelFichas: React.FC = () => {
             <Button variant="secondary" onClick={() => encerrarCena(selecionada.id)}>
               Encerrar cena
             </Button>
-            <Button variant="danger" onClick={() => removerFicha(selecionada.id)}>
+            <Button variant="danger" onClick={() => { if (window.confirm('Remover a ficha de ' + selecionada.nome + '?')) removerFicha(selecionada.id); }}>
               Remover ficha
             </Button>
           </div>
@@ -161,7 +174,7 @@ export const PainelOp2: React.FC = () => {
       <header>
         <h1 className="text-2xl font-bold text-ordem-white">Ordem Paranormal 2</h1>
         <p className="text-xs uppercase tracking-wide text-ordem-text-muted">
-          Playtest Alpha · sistema isolado, não afeta as fichas do Ordem 1
+          Biblioteca de fichas · Ato I e criação de playtest
         </p>
       </header>
 

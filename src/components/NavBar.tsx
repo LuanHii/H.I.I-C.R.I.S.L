@@ -9,7 +9,7 @@ import { ArrowLeft, Plus, ScrollText } from 'lucide-react';
 const LINKS: Array<{ label: string; href: Route; discreto?: boolean }> = [
   { label: 'Novo Agente', href: '/agente/novo' },
   { label: 'Fichas', href: '/mestre/fichas' },
-  { label: 'OP2', href: '/op2', discreto: true },
+  { label: 'Fichas OP2', href: '/op2' },
 ];
 
 export function NavBar() {
@@ -56,6 +56,8 @@ export function NavBar() {
           >
             <Plus size={18} />
           </Link>
+          <Link href="/op2" aria-label="Fichas de Ordem 2" aria-current={ativo('/op2') ? 'page' : undefined}
+            className="grid min-h-11 min-w-11 place-items-center border border-white/20 px-2 font-mono text-xs text-white">OP2</Link>
           <Link
             href="/mestre/fichas"
             aria-label="Fichas"

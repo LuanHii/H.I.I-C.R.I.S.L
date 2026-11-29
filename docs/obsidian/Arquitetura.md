@@ -13,6 +13,7 @@ Abra [[Mapa H.I.I-C.R.I.S]] para navegar pelo sistema. Veja [[Oraculo|Oráculo]]
 | OP1 · Rolar perícia | Ficha/combate → `logic/diceRoller.ts` → `rollPericia` | Dados, critério, dado escolhido e total |
 | OP1 · Montar encontro | Fichas e bestiário → `EncontroRascunho.tsx` → `AddCombatantModal.tsx` → `useCombatManager.ts` | Rascunho local por conta, soma de VD/NEX e combatentes com estado individual |
 | OP1 · Conduzir combate | `CombatManager.tsx` → `useCombatManager.ts` → `core/rules/ordemCombate.ts` | Iniciativa coletiva, desempates por rodada e fila de entrada |
+| OP2 · Criar e gerenciar | `/op2` → `CriadorOp2` → `regras/criacao.ts` + `catalogoCriacao.json` → biblioteca OP2 | Escolhas de criação e valores calculados na revisão `vigilia-1`. A importação do Ato I usa `playtest-alpha`. |
 | OP2 · Jogar | `app/(main)/op2/page.tsx` → `op2/ui` → `op2/estado` → `op2/regras`, `op2/nuvem` | Rolagens, fichas e cenas do playtest |
 | Foundry | `app/api/foundry`, `app/api/ficha/[id]/foundry` e `core/foundry` | Pareamento, mesa publicada e projeções para importação |
 | Mesa 3D | `app/api/mesa3d/sessao/route.ts` → `core/mesa3d/sessaoDaMesa.ts` → `prepararGravacao` | Sessão com pré-condição de versão na ficha privada e espelho público |
