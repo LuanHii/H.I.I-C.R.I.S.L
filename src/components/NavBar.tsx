@@ -74,7 +74,7 @@ export function NavBar() {
               <Link
                 key={link.href}
                 href={link.href}
-                title={link.discreto ? 'Ordem Paranormal 2 — Playtest Alpha' : undefined}
+                title={link.discreto ? 'Fichas de Ordem Paranormal 2' : undefined}
                 className={`inline-flex min-h-11 items-center whitespace-nowrap border px-3 py-2 tracking-[0.3em] transition ${ativo(link.href)
                   ? 'border-ordem-green text-ordem-green'
                   : link.discreto

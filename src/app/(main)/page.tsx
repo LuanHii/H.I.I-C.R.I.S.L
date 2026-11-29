@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, FilePlus2, Layers, Swords } from 'lucide-react';
 const ATALHOS = [
   { titulo: 'Fichas', descricao: 'Abra e organize os agentes da campanha.', href: '/mestre/fichas', Icone: BookOpen },
   { titulo: 'Combate', descricao: 'Acompanhe a iniciativa, os turnos e as condições.', href: '/mestre?tab=combate', Icone: Swords },
-  { titulo: 'Playtest OP2', descricao: 'Abra as fichas e cenas de Ordem Paranormal 2.', href: '/op2', Icone: Layers },
+  { titulo: 'Fichas de Ordem 2', descricao: 'Abra as fichas e cenas de Ordem Paranormal 2.', href: '/op2', Icone: Layers },
 ] as const;
 
 export default function Home() {

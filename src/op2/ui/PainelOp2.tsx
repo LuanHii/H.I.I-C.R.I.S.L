@@ -174,7 +174,7 @@ export const PainelOp2: React.FC = () => {
       <header>
         <h1 className="text-2xl font-bold text-ordem-white">Ordem Paranormal 2</h1>
         <p className="text-xs uppercase tracking-wide text-ordem-text-muted">
-          Biblioteca de fichas · Ato I e criação de playtest
+          Biblioteca de personagens
         </p>
       </header>
 

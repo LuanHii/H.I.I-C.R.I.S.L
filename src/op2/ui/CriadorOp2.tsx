@@ -15,9 +15,10 @@ import {
   referencias,
   type Projeto,
 } from '../regras/criacao';
-import { atributoBaseDe, rotuloDe } from '../regras/pericias';
-import { ATRIBUTOS_OP2, ESCALA_PASSOS, ROTULO_ATRIBUTO, type FichaOp2 } from '../regras/tipos';
+import { rotuloDe } from '../regras/pericias';
+import { ATRIBUTOS_OP2, ROTULO_ATRIBUTO, type FichaOp2 } from '../regras/tipos';
 
+import { PerfisGuiados, AtributosGuiados, PericiasGuiadas } from './EscolhasGuiadas';
 import { ResumoCriacao, descricao, grausVinculo } from './ResumoCriacao';
 const detalheInicial = () => ({ melhorias: [] as string[], alvo: '', especial: false });
 const etapas = ['Identidade', 'Atributos', 'Formação', 'Perícias', 'Equipamento', 'Revisão'];
@@ -96,9 +97,21 @@ export function CriadorOp2({
       <header className="border-b border-white/15 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-3xl">{inicial ? 'Editar ficha' : 'Criar ficha'}</h2>
-          <span className="text-sm text-white/65">Playtest · Vigília / IDP</span>
+          <span className="text-sm text-white/65">
+            Etapa {etapa + 1} de {etapas.length}
+          </span>
         </div>
-        <nav aria-label="Etapas de criação" className="mt-4 flex flex-wrap gap-1">
+        <label className="mt-3 grid gap-1 text-sm sm:hidden">
+          Ir para a etapa
+          <select className={campo} value={etapa} onChange={(e) => navegar(Number(e.target.value))}>
+            {etapas.map((nome, i) => (
+              <option key={nome} value={i}>
+                {nome}
+              </option>
+            ))}
+          </select>
+        </label>
+        <nav aria-label="Etapas de criação" className="mt-4 hidden flex-wrap gap-1 sm:flex">
           {etapas.map((e, i) => (
             <button
               key={e}
@@ -116,6 +129,10 @@ export function CriadorOp2({
             </button>
           ))}
         </nav>
+        <details className="rounded border border-white/15 px-3 lg:hidden">
+          <summary className="cursor-pointer py-3">Ver minha ficha</summary>
+          <ResumoCriacao p={p} />
+        </details>
       </header>
       <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_13rem]">
         <div className="grid min-w-0 content-start gap-4">
@@ -124,6 +141,7 @@ export function CriadorOp2({
           </h3>
           {etapa === 0 && (
             <>
+              <PerfisGuiados perfil={p.perfil} mudar={(v) => mudar('perfil', v)} />
               <Campo nome="Nome">
                 <input
                   className={campo}
@@ -132,38 +150,37 @@ export function CriadorOp2({
                   onChange={(e) => mudar('nome', e.target.value)}
                 />
               </Campo>
-              <Campo nome="Conceito">
+              <Campo nome="Quem é seu personagem? (opcional)">
                 <textarea
                   className={campo}
                   value={p.conceito}
                   onChange={(e) => mudar('conceito', e.target.value)}
                 />
               </Campo>
-              <div className={grade}>
-                <Lista
-                  nome="Nível"
-                  valor={String(p.nivel)}
-                  opcoes={Array.from({ length: 10 }, (_, i) => String(i + 1))}
-                  mudar={(v) => mudar('nivel', Number(v))}
-                />
-                <Campo nome="NEX (%)">
-                  <input
-                    type="number"
-                    min={0}
-                    max={99}
-                    className={campo}
-                    value={p.nex}
-                    onChange={(e) => mudar('nex', Number(e.target.value))}
+              <details>
+                <summary className="cursor-pointer py-3">
+                  Início da campanha · Nível {p.nivel} · NEX {p.nex}%
+                </summary>
+                <div className={grade}>
+                  <Lista
+                    nome="Nível"
+                    valor={String(p.nivel)}
+                    opcoes={Array.from({ length: 10 }, (_, i) => String(i + 1))}
+                    mudar={(v) => mudar('nivel', Number(v))}
                   />
-                </Campo>
-              </div>
-              <div className={grade}>
-                <Lista
-                  nome="Perfil psicológico"
-                  valor={perfis[p.perfil].nome}
-                  opcoes={Object.values(perfis).map((x) => x.nome)}
-                  mudar={(v) => mudar('perfil', v.toUpperCase() as Projeto['perfil'])}
-                />
+                  <Campo nome="NEX (%)">
+                    <input
+                      type="number"
+                      min={0}
+                      max={99}
+                      className={campo}
+                      value={p.nex}
+                      onChange={(e) => mudar('nex', Number(e.target.value))}
+                    />
+                  </Campo>
+                </div>
+              </details>
+              <div>
                 <Lista
                   nome="Vocação"
                   valor={p.vocacao}
@@ -171,48 +188,58 @@ export function CriadorOp2({
                   mudar={(v) => mudar('vocacao', v)}
                 />
               </div>
-              <p>
-                {perfis[p.perfil].principal} · {perfis[p.perfil].texto}
-              </p>
-              <p>
-                {r.vocacoes.find((v) => v.nome === p.vocacao)?.fonte} · {descricao(p.vocacao)}
-              </p>
+              <p className="text-sm text-white/75">{descricao(p.vocacao)}</p>
               <label className="flex min-h-11 items-center gap-2">
                 <input
                   type="checkbox"
                   checked={p.homebrew}
                   onChange={(e) => mudar('homebrew', e.target.checked)}
                 />{' '}
-                Incluir opções homebrew do documento
+                Incluir opções da mesa
               </label>
             </>
           )}
           {etapa === 1 && (
             <>
-              <p role="status">Passos de atributo restantes: {r.saldoAtributos}</p>
-              <div className={grade}>
-                {ATRIBUTOS_OP2.map((a) => (
-                  <Lista
-                    key={a}
-                    nome={ROTULO_ATRIBUTO[a]}
-                    valor={'d' + (6 + p.passos[a] * 2)}
-                    opcoes={['d6', 'd8', 'd10', 'd12']}
-                    mudar={(v) =>
-                      mudar('passos', { ...p.passos, [a]: (Number(v.slice(1)) - 6) / 2 })
-                    }
-                  />
-                ))}
-              </div>
-              <Lista
-                nome="Distribuição de PV e PD por nível"
-                valor={p.distribuicao}
-                opcoes={Object.keys(distribuicoes)}
-                mudar={(v) => mudar('distribuicao', v as Projeto['distribuicao'])}
+              <AtributosGuiados
+                p={p}
+                r={r}
+                mudar={(v) => mudar('passos', v)}
+                revisar={() => navegar(3)}
               />
-              <p>
-                Por nível: +{distribuicoes[p.distribuicao][0]} PV e +
-                {distribuicoes[p.distribuicao][1]} PD.
-              </p>
+              <fieldset>
+                <legend className="mb-2 font-display text-xl">Vida e determinação</legend>
+                <p className="mb-3 text-sm text-white/70">
+                  Escolha como seus pontos de vida (PV) e determinação (PD) crescem por nível.
+                </p>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {(Object.keys(distribuicoes) as Projeto['distribuicao'][]).map((opcao) => {
+                    const previa = calcular({ ...p, distribuicao: opcao });
+                    return (
+                      <label
+                        key={opcao}
+                        className={
+                          'cursor-pointer rounded border p-3 ' +
+                          (opcao === p.distribuicao
+                            ? 'border-[var(--op2-primary)]'
+                            : 'border-white/20')
+                        }
+                      >
+                        <input
+                          type="radio"
+                          name="crescimento-op2"
+                          checked={opcao === p.distribuicao}
+                          onChange={() => mudar('distribuicao', opcao)}
+                        />{' '}
+                        <strong>{opcao}</strong>
+                        <span className="mt-1 block text-sm">
+                          {previa.pv} PV · {previa.pd} PD
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
               {p.nex >= 50 && (
                 <div className={grade}>
                   <Lista
@@ -313,41 +340,7 @@ export function CriadorOp2({
               )}
             </>
           )}
-          {etapa === 3 && (
-            <>
-              <p className="sticky top-14 z-10 rounded bg-neutral-900 p-3" role="status">
-                Pontos restantes: {r.saldoPericias} · Limite do patamar: {ESCALA_PASSOS[r.patamar]}
-              </p>
-              {ATRIBUTOS_OP2.map((a) => (
-                <fieldset key={a}>
-                  <legend className="mb-2 font-bold">{ROTULO_ATRIBUTO[a]}</legend>
-                  <div className={grade}>
-                    {referencias
-                      .filter((ref) => atributoBaseDe(ref) === a)
-                      .map((ref) => {
-                        const n = rotuloDe(ref),
-                          base = r.bases[n] ?? 0;
-                        return (
-                          <Lista
-                            key={n}
-                            nome={n}
-                            valor={ESCALA_PASSOS[r.graus[n]] ?? ''}
-                            opcoes={ESCALA_PASSOS.slice(base, Math.max(base, r.patamar) + 1)}
-                            mudar={(v) =>
-                              mudar('pericias', {
-                                ...p.pericias,
-                                [n]:
-                                  ESCALA_PASSOS.indexOf(v as (typeof ESCALA_PASSOS)[number]) - base,
-                              })
-                            }
-                          />
-                        );
-                      })}
-                  </div>
-                </fieldset>
-              ))}
-            </>
-          )}
+          {etapa === 3 && <PericiasGuiadas p={p} r={r} mudar={(v) => mudar('pericias', v)} />}
           {etapa === 4 && (
             <>
               <Lista
@@ -516,7 +509,8 @@ export function CriadorOp2({
             </>
           )}
         </div>
-        <aside className="h-fit space-y-2 border-l-2 border-[var(--op2-border)] pl-4">
+
+        <aside className="hidden lg:block h-fit space-y-2 border-l-2 border-[var(--op2-border)] pl-4">
           <p className="break-words font-display text-xl">{p.nome || 'Personagem'}</p>
           <p className="text-sm">
             {perfis[p.perfil].nome} · Nível {p.nivel}

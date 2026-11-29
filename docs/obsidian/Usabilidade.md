@@ -4,6 +4,10 @@ A prioridade é reduzir o trabalho do mestre entre **abrir uma ficha, escolher a
 
 Esta auditoria combina a inspeção do código e das telas da revisão anterior em 21/11/2026 com referências de interação, acessibilidade e mesas virtuais. As prioridades são hipóteses de design para testar com quem usa o sistema.
 
+## Criação guiada de Ordem 2
+
+Em Fichas de Ordem 2, o jogador compara perfis por situações de mesa, distribui passos pelos desenhos dos dados e vê a variação de recursos. Treinar uma perícia inicial exige um toque. Perícias concedidas por vocação indicam a origem e os graus avançados têm controles próprios. A prévia compacta fica no cabeçalho em telas menores.
+
 ## Regras de ouro aplicadas ao projeto
 
 | Princípio | Aplicação no H.I.I‑C.R.I.S. |
