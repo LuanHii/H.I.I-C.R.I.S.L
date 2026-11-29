@@ -6,7 +6,7 @@ Esta auditoria combina a inspeção do código e das telas da revisão anterior 
 
 ## Criação guiada de Ordem 2
 
-Em Fichas de Ordem 2, o jogador compara perfis por situações de mesa, distribui passos pelos desenhos dos dados e vê a variação de recursos. Treinar uma perícia inicial exige um toque. Perícias concedidas por vocação indicam a origem e os graus avançados têm controles próprios. A prévia compacta fica no cabeçalho em telas menores.
+Em Fichas de Ordem 2, o jogador compara perfis por situações de mesa, distribui passos pelos desenhos dos dados e vê a variação de recursos. Treinar uma perícia inicial exige um toque. Perícias concedidas por vocação indicam a origem e os graus avançados têm controles próprios. A prévia compacta fica no cabeçalho em telas menores. Vocações e escolhas de formação têm busca por nome e efeito. Formação entra no percurso quando há escolhas. Na revisão, cada pendência abre seu campo e o primeiro teste usa os dados reais da ficha.
 
 ## Regras de ouro aplicadas ao projeto
 

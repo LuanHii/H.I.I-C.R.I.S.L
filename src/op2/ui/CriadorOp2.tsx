@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/Button';
 import {
+  aprimoramentosPrincipais,
   calcular,
   catalogo,
   distribuicoes,
@@ -19,6 +20,7 @@ import { rotuloDe } from '../regras/pericias';
 import { ATRIBUTOS_OP2, ROTULO_ATRIBUTO, type FichaOp2 } from '../regras/tipos';
 
 import { PerfisGuiados, AtributosGuiados, PericiasGuiadas } from './EscolhasGuiadas';
+import { CatalogoGuiado, equipamentosGuiados } from './CatalogoGuiado';
 import { ResumoCriacao, descricao, grausVinculo } from './ResumoCriacao';
 const detalheInicial = () => ({ melhorias: [] as string[], alvo: '', especial: false });
 const etapas = ['Identidade', 'Atributos', 'Formação', 'Perícias', 'Equipamento', 'Revisão'];
@@ -34,6 +36,7 @@ function Campo({ nome, children }: { nome: string; children: ReactNode }) {
   );
 }
 function Lista({
+  alvo,
   nome,
   valor,
   opcoes,
@@ -41,12 +44,18 @@ function Lista({
 }: {
   nome: string;
   valor: string;
+  alvo?: string;
   opcoes: readonly string[];
   mudar: (v: string) => void;
 }) {
   return (
     <Campo nome={nome}>
-      <select className={campo} value={valor} onChange={(e) => mudar(e.target.value)}>
+      <select
+        data-alvo={alvo}
+        className={campo}
+        value={valor}
+        onChange={(e) => mudar(e.target.value)}
+      >
         {!opcoes.includes(valor) && <option value={valor}>Escolha…</option>}
         {opcoes.map((v) => (
           <option key={v}>{v}</option>
@@ -66,14 +75,38 @@ export function CriadorOp2({
 }) {
   const [p, set] = useState<Projeto>(() => inicial?.criacao ?? novoProjeto());
   const [etapa, ir] = useState(0);
-  const [item, escolherItem] = useState(catalogo.itens[0].nome);
+  const raiz = useRef<HTMLElement>(null);
   const topo = useRef<HTMLHeadingElement>(null);
   const r = calcular(p);
+  const temFormacao = Boolean(
+    r.niveisTreino.length || r.marcos.length || r.precisaTalento || r.especiaisAtivos.length,
+  );
+  const percurso = [0, 1, ...(temFormacao ? [2] : []), 3, 4, 5];
+  const posicao = percurso.indexOf(etapa);
+  function opcoesFormacao(nomes: string[]) {
+    return nomes.map((nome) => {
+      const poder = catalogo.poderes.find((o) => o.nome === nome);
+      const grupo = nome.startsWith('Afinidade ·')
+        ? 'Afinidade'
+        : (poder?.tipo ?? (nome.startsWith('Aprimorar') ? 'Aprimorar' : 'Aprender'));
+      return {
+        nome,
+        grupo,
+        texto: descricao(nome) || aprimoramentosPrincipais[p.perfil],
+        detalhe: poder?.elemento,
+      };
+    });
+  }
   function mudar<K extends keyof Projeto>(k: K, v: Projeto[K]) {
     set((antes) => ({ ...antes, [k]: v }));
   }
   function escolher(k: 'treinos' | 'poderes', i: number, v: string) {
-    mudar(k, [...Array.from({ length: i }, (_, j) => p[k][j] ?? ''), v]);
+    mudar(
+      k,
+      Array.from({ length: Math.max(p[k].length, i + 1) }, (_, j) =>
+        j === i ? v : (p[k][j] ?? ''),
+      ),
+    );
   }
   function detalhe(i: number, patch: Partial<Projeto['detalhes'][number]>) {
     mudar(
@@ -85,12 +118,29 @@ export function CriadorOp2({
       ),
     );
   }
-  function navegar(i: number) {
+  function navegar(i: number, alvo?: string) {
     ir(i);
-    requestAnimationFrame(() => topo.current?.focus());
+    requestAnimationFrame(() => {
+      const campo =
+        alvo && raiz.current?.querySelector<HTMLElement>('[data-alvo="' + CSS.escape(alvo) + '"]');
+      if (!campo) {
+        topo.current?.focus();
+        return;
+      }
+      for (let el: HTMLElement | null = campo; el; el = el.parentElement)
+        if (el instanceof HTMLDetailsElement) el.open = true;
+      const controle = campo.matches('input,select,button,[tabindex]')
+        ? campo
+        : campo.querySelector<HTMLElement>(
+            'input:not(:disabled),select:not(:disabled),button:not(:disabled),summary',
+          );
+      (controle ?? topo.current)?.focus({ preventScroll: true });
+      campo.scrollIntoView({ block: 'center' });
+    });
   }
   return (
     <section
+      ref={raiz}
       data-perfil={p.perfil}
       className="min-w-0 [&_button]:min-h-11 rounded-lg border border-[var(--op2-border)] bg-[var(--op2-fundo)] text-white"
     >
@@ -98,23 +148,23 @@ export function CriadorOp2({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-3xl">{inicial ? 'Editar ficha' : 'Criar ficha'}</h2>
           <span className="text-sm text-white/65">
-            Etapa {etapa + 1} de {etapas.length}
+            Etapa {posicao + 1} de {percurso.length}
           </span>
         </div>
         <label className="mt-3 grid gap-1 text-sm sm:hidden">
           Ir para a etapa
           <select className={campo} value={etapa} onChange={(e) => navegar(Number(e.target.value))}>
-            {etapas.map((nome, i) => (
-              <option key={nome} value={i}>
-                {nome}
+            {percurso.map((i) => (
+              <option key={i} value={i}>
+                {etapas[i]}
               </option>
             ))}
           </select>
         </label>
         <nav aria-label="Etapas de criação" className="mt-4 hidden flex-wrap gap-1 sm:flex">
-          {etapas.map((e, i) => (
+          {percurso.map((i) => (
             <button
-              key={e}
+              key={i}
               type="button"
               aria-current={i === etapa ? 'step' : undefined}
               onClick={() => navegar(i)}
@@ -125,7 +175,7 @@ export function CriadorOp2({
                   : 'text-white/70 hover:bg-white/10')
               }
             >
-              {e}
+              {etapas[i]}
             </button>
           ))}
         </nav>
@@ -145,6 +195,7 @@ export function CriadorOp2({
               <Campo nome="Nome">
                 <input
                   className={campo}
+                  data-alvo="nome"
                   maxLength={100}
                   value={p.nome}
                   onChange={(e) => mudar('nome', e.target.value)}
@@ -157,7 +208,7 @@ export function CriadorOp2({
                   onChange={(e) => mudar('conceito', e.target.value)}
                 />
               </Campo>
-              <details>
+              <details data-alvo="campanha">
                 <summary className="cursor-pointer py-3">
                   Início da campanha · Nível {p.nivel} · NEX {p.nex}%
                 </summary>
@@ -179,16 +230,41 @@ export function CriadorOp2({
                     />
                   </Campo>
                 </div>
+                <details>
+                  <summary className="cursor-pointer py-2">
+                    Treinamentos concedidos pelo mestre
+                  </summary>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button
+                      variant="secondary"
+                      disabled={!p.treinosDoMestre}
+                      onClick={() => mudar('treinosDoMestre', p.treinosDoMestre - 1)}
+                    >
+                      Remover um
+                    </Button>
+                    {p.treinosDoMestre}
+                    <Button
+                      variant="secondary"
+                      onClick={() => mudar('treinosDoMestre', p.treinosDoMestre + 1)}
+                    >
+                      Adicionar um
+                    </Button>
+                  </div>
+                </details>
               </details>
-              <div>
-                <Lista
-                  nome="Vocação"
+              <div data-alvo="vocacao">
+                <CatalogoGuiado
+                  titulo="Qual é o seu ofício?"
                   valor={p.vocacao}
-                  opcoes={r.vocacoes.map((x) => x.nome)}
-                  mudar={(v) => mudar('vocacao', v)}
+                  opcoes={r.vocacoes.map((v) => ({
+                    nome: v.nome,
+                    grupo: v.fonte === 'Homebrew' ? 'Opções da mesa' : 'Vocações',
+                    texto: v.texto,
+                    detalhe: v.habilidade,
+                  }))}
+                  escolher={(v) => mudar('vocacao', v)}
                 />
               </div>
-              <p className="text-sm text-white/75">{descricao(p.vocacao)}</p>
               <label className="flex min-h-11 items-center gap-2">
                 <input
                   type="checkbox"
@@ -265,40 +341,20 @@ export function CriadorOp2({
               <p>
                 {p.vocacao} · {descricao(p.vocacao)}
               </p>
-              <details>
-                <summary className="cursor-pointer py-2">
-                  Treinamentos concedidos pelo mestre
-                </summary>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    variant="secondary"
-                    disabled={!p.treinosDoMestre}
-                    onClick={() => mudar('treinosDoMestre', p.treinosDoMestre - 1)}
-                  >
-                    Remover um
-                  </Button>
-                  {p.treinosDoMestre}
-                  <Button
-                    variant="secondary"
-                    onClick={() => mudar('treinosDoMestre', p.treinosDoMestre + 1)}
-                  >
-                    Adicionar um
-                  </Button>
-                </div>
-              </details>
+
               {r.niveisTreino.map((n, i) => (
-                <div key={i}>
-                  <Lista
-                    nome={n ? 'Treinamento · nível ' + n : 'Treinamento do mestre'}
-                    valor={p.treinos[i] || ''}
-                    opcoes={r.opcoesTreino[i]}
-                    mudar={(v) => escolher('treinos', i, v)}
+                <div key={i} data-alvo={'treino-' + i}>
+                  <CatalogoGuiado
+                    titulo={n ? 'Treinamento · nível ' + n : 'Treinamento do mestre'}
+                    valor={p.treinos[i]}
+                    opcoes={opcoesFormacao(r.opcoesTreino[i])}
+                    escolher={(v) => escolher('treinos', i, v)}
                   />
-                  <p>{descricao(p.treinos[i] || '')}</p>
                 </div>
               ))}
               {r.precisaTalento && (
                 <Lista
+                  alvo="talento"
                   nome="Habilidade de Talentoso"
                   valor={p.talento}
                   opcoes={r.tecnicas.map((x) => x.nome)}
@@ -307,6 +363,7 @@ export function CriadorOp2({
               )}
               {r.conhecidos.includes('Aprimorar · Talentoso') && (
                 <Lista
+                  alvo="talentoExtra"
                   nome="Habilidade de outro perfil"
                   valor={p.talentoExtra}
                   opcoes={r.talentosExtras.map((t) => t.nome)}
@@ -316,6 +373,7 @@ export function CriadorOp2({
               {r.especiaisAtivos.map((n) => (
                 <Lista
                   key={n}
+                  alvo={'especial-' + n}
                   nome={'Perícia de ' + n}
                   valor={p.especialidades[n] || ''}
                   opcoes={escolhasDePericia(n)}
@@ -323,39 +381,32 @@ export function CriadorOp2({
                 />
               ))}
               {r.marcos.map((n, i) => (
-                <div key={n}>
-                  <Lista
-                    nome={'Poder ou ritual · NEX ' + n + '%'}
-                    valor={p.poderes[i] || ''}
-                    opcoes={r.opcoesPoder[i]}
-                    mudar={(v) => escolher('poderes', i, v)}
+                <div key={i} data-alvo={'poder-' + i}>
+                  <CatalogoGuiado
+                    titulo={'Poder ou ritual · NEX ' + n + '%'}
+                    valor={p.poderes[i]}
+                    opcoes={opcoesFormacao(r.opcoesPoder[i])}
+                    escolher={(v) => escolher('poderes', i, v)}
                   />
-                  <p>{descricao(p.poderes[i] || '')}</p>
                 </div>
               ))}
-              {!r.niveisTreino.length && !r.marcos.length && (
-                <p>
-                  O primeiro treinamento vem no nível 3. O primeiro poder paranormal vem em NEX 10%.
-                </p>
-              )}
             </>
           )}
           {etapa === 3 && <PericiasGuiadas p={p} r={r} mudar={(v) => mudar('pericias', v)} />}
           {etapa === 4 && (
             <>
-              <Lista
-                nome="Equipamento"
-                valor={item}
-                opcoes={catalogo.itens.map((t) => t.nome)}
-                mudar={escolherItem}
+              <CatalogoGuiado
+                titulo="Escolha seu equipamento"
+                opcoes={equipamentosGuiados}
+                inventario
+                escolher={(nome) => mudar('itens', [...p.itens, nome])}
               />
-              <p>
-                {descricao(item)} · Custo {catalogo.itens.find((t) => t.nome === item)?.custo}
-              </p>
-              <Button variant="secondary" onClick={() => mudar('itens', [...p.itens, item])}>
-                Adicionar ao inventário
-              </Button>
-              <p>
+              <p
+                role="status"
+                data-alvo="inventario"
+                tabIndex={-1}
+                className="sticky top-14 z-10 rounded border border-white/15 bg-neutral-950 p-3"
+              >
                 Compra {r.custo}/{r.compra} · Carga {r.carga}/{r.atributos.FISICO.slice(1)}
                 {r.carga > Number(r.atributos.FISICO.slice(1)) ? ' · Sobrecarregado' : ''}
               </p>
@@ -371,7 +422,11 @@ export function CriadorOp2({
                     (m !== 'Precisa' || d.melhorias.includes('Certeira')),
                 );
                 return (
-                  <fieldset key={i} className="grid gap-2 rounded border border-white/20 p-3">
+                  <fieldset
+                    key={i}
+                    data-alvo={'item-' + i}
+                    className="grid gap-2 rounded border border-white/20 p-3"
+                  >
                     <legend>{n}</legend>
                     <p>{t.texto}</p>
                     {d.melhorias.length < 3 && disponiveis.length > 0 && (
@@ -392,6 +447,7 @@ export function CriadorOp2({
                     )}
                     {n === 'Utensílio / Vestimenta' && (
                       <Lista
+                        alvo={'uso-' + i}
                         nome="Perícia do item"
                         valor={d.alvo}
                         opcoes={referencias.map(rotuloDe)}
@@ -402,6 +458,7 @@ export function CriadorOp2({
                       <Campo nome={n === 'Item cotidiano' ? 'Nome do item' : 'Arma abastecida'}>
                         <input
                           className={campo}
+                          data-alvo={'uso-' + i}
                           value={d.alvo}
                           onChange={(e) => detalhe(i, { alvo: e.target.value })}
                         />
@@ -441,6 +498,7 @@ export function CriadorOp2({
                   <Campo nome="Pessoa">
                     <input
                       className={campo}
+                      data-alvo={'vinculo-' + i}
                       value={v.pessoa}
                       onChange={(e) =>
                         mudar(
@@ -495,13 +553,20 @@ export function CriadorOp2({
           )}
           {etapa === 5 && (
             <>
-              <ResumoCriacao p={p} />
+              <ResumoCriacao p={p} editar={navegar} temFormacao={temFormacao} />
               {r.falhas.length > 0 && (
                 <div role="status" className="rounded border border-amber-400/50 p-3">
                   <strong>Antes de salvar</strong>
                   <ul>
-                    {r.falhas.map((v) => (
-                      <li key={v}>{v}</li>
+                    {r.pendencias.map((v, i) => (
+                      <li key={i}>
+                        <button
+                          className="py-2 text-left underline underline-offset-4"
+                          onClick={() => navegar(v.etapa, v.alvo)}
+                        >
+                          {v.mensagem} →
+                        </button>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -526,12 +591,12 @@ export function CriadorOp2({
         </Button>
         <div className="flex flex-wrap gap-2">
           {etapa > 0 && (
-            <Button variant="secondary" onClick={() => navegar(etapa - 1)}>
+            <Button variant="secondary" onClick={() => navegar(percurso[posicao - 1])}>
               Voltar
             </Button>
           )}
           {etapa < 5 ? (
-            <Button onClick={() => navegar(etapa + 1)}>Continuar</Button>
+            <Button onClick={() => navegar(percurso[posicao + 1])}>Continuar</Button>
           ) : (
             <Button
               disabled={!!r.falhas.length}

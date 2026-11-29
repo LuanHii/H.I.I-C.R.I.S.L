@@ -132,8 +132,11 @@ export function melhoriasDe(t: (typeof catalogo.itens)[number]): string[] {
 export function calcular(p: Projeto) {
   const patamar = p.nivel >= 8 ? 4 : p.nivel >= 5 ? 3 : p.nivel >= 2 ? 2 : 1;
   const atributos = {} as Record<AtributoOp2, DiceStep>;
-  const falhas: string[] = [];
-  if (!p.nome.trim()) falhas.push('Informe o nome.');
+  const pendencias: { etapa: number; alvo: string; mensagem: string }[] = [];
+  function pendente(etapa: number, alvo: string, mensagem: string) {
+    pendencias.push({ etapa, alvo, mensagem });
+  }
+  if (!p.nome.trim()) pendente(0, 'nome', 'Informe o nome.');
   if (
     !Number.isInteger(p.nivel) ||
     p.nivel < 1 ||
@@ -142,12 +145,12 @@ export function calcular(p: Projeto) {
     p.nex < 0 ||
     p.nex > 99
   )
-    falhas.push('Revise nível e NEX.');
+    pendente(0, 'campanha', 'Revise nível e NEX.');
   let saldoAtributos = 2 + Number(p.nivel >= 4) + Number(p.nivel >= 8);
   for (const a of ATRIBUTOS_OP2) {
     saldoAtributos -= p.passos[a];
     if (!Number.isInteger(p.passos[a]) || p.passos[a] < 0 || p.passos[a] > 3)
-      falhas.push('Passos inválidos em ' + ROTULO_ATRIBUTO[a]);
+      pendente(1, 'atributo-' + a, 'Passos inválidos em ' + ROTULO_ATRIBUTO[a]);
     atributos[a] = (['d6', 'd8', 'd10', 'd12', 'd20'] as const)[
       p.passos[a] + Number(p.nex >= 50 && a === p.atributoNex)
     ];
@@ -159,7 +162,7 @@ export function calcular(p: Projeto) {
     (t) => (p.homebrew || t.fonte !== 'Homebrew') && t.perfil === perfil.nome,
   );
   const voc = vocacoes.find((v) => v.nome === p.vocacao);
-  if (!voc) falhas.push('Selecione uma vocação disponível.');
+  if (!voc) pendente(0, 'vocacao', 'Selecione uma vocação disponível.');
   const conhecidos = [perfil.principal, p.vocacao];
   const niveisTreino = [3, 5, 7, 9].filter((n) => n <= p.nivel);
   for (let i = 0; i < p.treinosDoMestre; i++) niveisTreino.push(0);
@@ -167,7 +170,7 @@ export function calcular(p: Projeto) {
   const precisaTalento = p.vocacao === 'Talentoso' || treinos.includes('Talentoso');
   if (precisaTalento) {
     if (tecnicas.some((t) => t.nome === p.talento)) conhecidos.push(p.talento);
-    else falhas.push('Escolha a habilidade de Talentoso.');
+    else pendente(2, 'talento', 'Escolha a habilidade de Talentoso.');
   }
   const opcoesTreino: string[][] = [];
   for (let i = 0; i < niveisTreino.length; i++) {
@@ -196,7 +199,9 @@ export function calcular(p: Projeto) {
     opcoesTreino.push(opcoes);
     if (opcoes.includes(treinos[i])) conhecidos.push(treinos[i]);
     else
-      falhas.push(
+      pendente(
+        2,
+        'treino-' + i,
         n
           ? 'Escolha o treinamento do nível ' + n + '.'
           : 'Escolha o treinamento concedido pelo mestre (' + (i + 1) + ').',
@@ -207,7 +212,7 @@ export function calcular(p: Projeto) {
   );
   if (conhecidos.includes('Aprimorar · Talentoso')) {
     if (talentosExtras.some((t) => t.nome === p.talentoExtra)) conhecidos.push(p.talentoExtra);
-    else falhas.push('Escolha a habilidade de outro perfil para Talentoso.');
+    else pendente(2, 'talentoExtra', 'Escolha a habilidade de outro perfil para Talentoso.');
   }
   const marcos = [10, 20, 30, 40, 60, 70, 80, 90, 99].filter((n) => n <= p.nex);
   const poderes: string[] = [];
@@ -225,7 +230,7 @@ export function calcular(p: Projeto) {
           opcoes.push(afinado);
       }
     if (opcoes.includes(p.poderes[i])) poderes.push(p.poderes[i]);
-    else falhas.push('Escolha o poder de NEX ' + n + '%.');
+    else pendente(2, 'poder-' + i, 'Escolha o poder de NEX ' + n + '%.');
     return opcoes;
   });
   const graduacao = (nome: string) =>
@@ -235,7 +240,7 @@ export function calcular(p: Projeto) {
   for (const nome of especiaisAtivos) {
     const alvo = p.especialidades[nome];
     if (!escolhasDePericia(nome).includes(alvo))
-      falhas.push('Escolha uma perícia para ' + nome + '.');
+      pendente(2, 'especial-' + nome, 'Escolha uma perícia para ' + nome + '.');
     else
       bases[alvo] = Math.max(
         bases[alvo] ?? 0,
@@ -250,7 +255,7 @@ export function calcular(p: Projeto) {
     saldoPericias -= gasto;
     graus[nome] = (bases[nome] ?? 0) + gasto;
     if (!Number.isInteger(gasto) || gasto < 0 || graus[nome] > Math.max(patamar, bases[nome] ?? 0))
-      falhas.push('Revise o dado de ' + nome + '.');
+      pendente(3, 'pericia-' + nome, 'Revise o dado de ' + nome + '.');
   }
   // Pontos dos níveis anteriores continuam sujeitos ao teto do patamar em que foram ganhos.
   for (const [nivelMinimo, tetoAnterior] of [
@@ -264,7 +269,9 @@ export function calcular(p: Projeto) {
       0,
     );
     if (acima > 2 * (p.nivel - nivelMinimo + 1)) {
-      falhas.push(
+      pendente(
+        3,
+        'pericias',
         'Há mais aumentos acima de ' +
           ESCALA_PASSOS[tetoAnterior] +
           ' do que pontos recebidos desde o nível ' +
@@ -274,9 +281,9 @@ export function calcular(p: Projeto) {
     }
   }
   if (saldoAtributos !== 0)
-    falhas.push('Distribua os passos de atributo (saldo ' + saldoAtributos + ').');
+    pendente(1, 'atributos', 'Distribua os passos de atributo (saldo ' + saldoAtributos + ').');
   if (saldoPericias !== 0)
-    falhas.push('Distribua os pontos de perícia (saldo ' + saldoPericias + ').');
+    pendente(3, 'pericias', 'Distribua os pontos de perícia (saldo ' + saldoPericias + ').');
   const [vida, det] = distribuicoes[p.distribuicao];
   const bonusNex = Math.floor(p.nex / 10);
   const pv =
@@ -297,18 +304,18 @@ export function calcular(p: Projeto) {
   for (let i = 0; i < itens.length; i++) {
     const t = itens[i];
     if (!t) {
-      falhas.push('Item desconhecido.');
+      pendente(4, 'inventario', 'Item desconhecido.');
       continue;
     }
     const det = p.detalhes[i];
     const mods = det?.melhorias ?? [];
     const preco = t.custo + mods.length;
     if (mods.length > 3 || mods.some((m) => !melhoriasDe(t).includes(m)))
-      falhas.push('Revise as melhorias de ' + t.nome + '.');
+      pendente(4, 'item-' + i, 'Revise as melhorias de ' + t.nome + '.');
     if (det?.especial) {
       especiaisComprados++;
       if (!graduacao('Engenheiro') || (graduacao('Engenheiro') === 1 && preco > 3))
-        falhas.push('Revise o item de Magnum Opus.');
+        pendente(4, 'item-' + i, 'Revise o item de Magnum Opus.');
     } else custo += preco;
     carga += t.peso === 2 && mods.includes('Leve') ? 1 : t.peso;
     if (
@@ -317,12 +324,17 @@ export function calcular(p: Projeto) {
         t.nome === 'Item cotidiano') &&
       !det?.alvo.trim()
     )
-      falhas.push('Indique o uso de ' + t.nome + '.');
+      pendente(4, 'uso-' + i, 'Indique o uso de ' + t.nome + '.');
   }
-  if (especiaisComprados > 1) falhas.push('Escolha apenas um item de Magnum Opus.');
-  if (p.vinculos.some((v) => !v.pessoa.trim())) falhas.push('Informe o nome de cada vínculo.');
+  if (especiaisComprados > 1) pendente(4, 'inventario', 'Escolha apenas um item de Magnum Opus.');
+  if (p.vinculos.some((v) => !v.pessoa.trim()))
+    pendente(
+      4,
+      'vinculo-' + p.vinculos.findIndex((v) => !v.pessoa.trim()),
+      'Informe o nome de cada vínculo.',
+    );
   if (custo > compra || carga > valor('FISICO') * 2)
-    falhas.push('Revise o custo e a capacidade do inventário.');
+    pendente(4, 'inventario', 'Revise o custo e a capacidade do inventário.');
   return {
     talentosExtras,
     atributos,
@@ -337,7 +349,8 @@ export function calcular(p: Projeto) {
     compra,
     custo,
     carga,
-    falhas,
+    pendencias,
+    falhas: pendencias.map((p) => p.mensagem),
     vocacoes,
     tecnicas,
     especiaisAtivos,

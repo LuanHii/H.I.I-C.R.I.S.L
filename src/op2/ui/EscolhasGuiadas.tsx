@@ -139,7 +139,7 @@ export function AtributosGuiados({
     mudar(passos);
   }
   return (
-    <div className="grid gap-3">
+    <div data-alvo="atributos" className="grid gap-3">
       <div className="flex items-center justify-between gap-2">
         <strong>Passos disponíveis · {r.saldoAtributos}</strong>
         <details className="relative">
@@ -159,6 +159,7 @@ export function AtributosGuiados({
         {ATRIBUTOS_OP2.map((a) => (
           <div
             key={a}
+            data-alvo={'atributo-' + a}
             className="grid content-start gap-2 rounded-lg border border-[var(--op2-border)] bg-gradient-to-b from-white/5 to-transparent p-4"
           >
             <strong className="font-display text-xl">{ROTULO_ATRIBUTO[a]}</strong>
@@ -218,6 +219,7 @@ export function PericiasGuiadas({
     return (
       <div
         key={nome}
+        data-alvo={'pericia-' + nome}
         className="relative flex items-center justify-between gap-3 border-b border-white/10 py-2"
       >
         <div className="min-w-0">
@@ -275,7 +277,7 @@ export function PericiasGuiadas({
     );
   }
   return (
-    <div className="grid gap-4">
+    <div data-alvo="pericias" className="grid gap-4">
       <p
         className="sticky top-14 z-10 rounded border border-white/20 bg-neutral-950 p-3"
         role="status"
